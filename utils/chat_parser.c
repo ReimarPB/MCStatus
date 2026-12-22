@@ -90,19 +90,31 @@ char *chat_object_to_ansi_string(cJSON *chat_object)
 	char *color = cJSON_IsString(json_color) ? json_color->valuestring : NULL;
 
 	// Create format string
-	char *ansi_format = malloc(18);
+	char *ansi_format = malloc(20);
 	strcpy(ansi_format, "\x1b[");
 	bool has_formatting = false;
-	for (int i = 0; i < sizeof(formats) / sizeof(struct Format); i++) {
-		if (
-			// If it's the same color as the color property
-			(color && formats[i].is_color && strcmp(color, formats[i].name) == 0) || 
-			// or if it's special formatting and its own property is set to true
-			cJSON_IsTrue(cJSON_GetObjectItemCaseSensitive(chat_object, formats[i].name))
-		) {
-			// Add the ANSI code + a semicolon to the format string
-			sprintf(ansi_format, "%s%d;", ansi_format, formats[i].ansi_code);
-			has_formatting = true;
+
+	// Parse hex colors
+	if (color && color[0] == '#') {
+		long hex = strtol(color + 1, NULL, 16);
+		int r = (hex >> 16) & 0xFF;
+		int g = (hex >> 8) & 0xFF;
+		int b = hex & 0xFF;
+		sprintf(ansi_format, "%s38;2;%d;%d;%dm", ansi_format, r, g, b);
+		has_formatting = true;
+	} else if (color) {
+		// Parse colors from list of formats
+		for (int i = 0; i < sizeof(formats) / sizeof(struct Format); i++) {
+			if (
+				// If it's the same color as the color property
+				(formats[i].is_color && strcmp(color, formats[i].name) == 0) ||
+				// or if it's special formatting and its own property is set to true
+				cJSON_IsTrue(cJSON_GetObjectItemCaseSensitive(chat_object, formats[i].name))
+			) {
+				// Add the ANSI code + a semicolon to the format string
+				sprintf(ansi_format, "%s%d;", ansi_format, formats[i].ansi_code);
+				has_formatting = true;
+			}
 		}
 	}
 
