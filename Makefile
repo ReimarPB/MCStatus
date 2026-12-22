@@ -1,5 +1,6 @@
 OBJS=                             \
 	build/mcstatus.o              \
+	build/server_status.o         \
 	build/errors.o                \
 	build/protocols/java.o        \
 	build/protocols/legacy_java.o \

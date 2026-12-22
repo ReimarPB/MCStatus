@@ -16,5 +16,7 @@ struct server_status {
 	char *json;
 };
 
+void free_server_status(struct server_status status);
+
 #endif
 

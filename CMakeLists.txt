@@ -9,6 +9,7 @@ add_definitions(-g)
 set(SOURCES
 	mcstatus.c
 	errors.c
+	server_status.c
 	protocols/java.c
 	protocols/legacy_java.c
 	utils/tcp.c

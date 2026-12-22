@@ -126,10 +126,7 @@ int main(int argc, char* argv[])
 		printf(WHITE);
 	}
 
-	// Clean up
-	if (status.version_name) free(status.version_name);
-	if (status.motd) free(status.motd);
-	free(status.json);
+	free_server_status(status);
 
 	return EXIT_SUCCESS;
 }
