@@ -54,4 +54,3 @@ void tcp_disconnect(int sock)
 	close(sock);
 #endif
 }
-

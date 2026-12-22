@@ -8,4 +8,3 @@ typedef long long ms_t;
 #endif
 
 ms_t get_ms();
-

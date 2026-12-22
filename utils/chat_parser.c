@@ -6,7 +6,6 @@
 #include <cjson/cJSON_Utils.h>
 
 // Functions to parse Minecraft chat strings/objects
-// See https://wiki.vg/Chat
 
 struct Format {
 	bool is_color;           // Whether it is stored in the "color" property of a chat object, or its own property
@@ -54,6 +53,7 @@ char *mc_code_to_ansi_string(char code)
 	return strdup("");
 }
 
+// https://minecraft.wiki/w/Formatting_codes
 char *chat_string_to_ansi_string(char *string)
 {
 	char *result = malloc((strlen(string) * 2.5) + 1); // Final size should not exceed 2.5x original size
@@ -78,6 +78,7 @@ char *chat_string_to_ansi_string(char *string)
 	return result;
 }
 
+// https://minecraft.wiki/w/Text_component_format
 char *chat_object_to_ansi_string(cJSON *chat_object)
 {
 	// Get "text" property or return empty string
@@ -141,4 +142,3 @@ char *chat_object_to_ansi_string(cJSON *chat_object)
 	
 	return result;
 }
-

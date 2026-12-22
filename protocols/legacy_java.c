@@ -16,7 +16,7 @@
 #include "../utils/text_converter.h"
 
 // Gets the server status of a legacy Java Edition server (1.6 and below)
-// https://wiki.vg/Server_List_Ping#1.6
+// https://minecraft.wiki/w/Java_Edition_protocol/Server_List_Ping#1.6
 struct server_status get_legacy_java_server_status(char *server, char *port)
 {
 	ms_t ping_time = get_ms();
@@ -130,4 +130,3 @@ struct server_status get_legacy_java_server_status(char *server, char *port)
 
 	return status;
 } 
-

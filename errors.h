@@ -17,4 +17,3 @@ void system_error(char *message);
 void error(char* message);
 
 void assert_int(size_t actual, size_t expected, char* error);
-

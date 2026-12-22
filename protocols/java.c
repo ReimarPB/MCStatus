@@ -16,7 +16,7 @@
 #include "../utils/tcp.h"
 #include "../utils/ms.h"
 
-// https://wiki.vg/Protocol#VarInt_and_VarLong
+// https://minecraft.wiki/w/Java_Edition_protocol/VarInt_and_VarLong
 int read_varint(int sock, int *packet_length)
 {
 	int value = 0;
@@ -37,7 +37,7 @@ int read_varint(int sock, int *packet_length)
 }
 
 // Gets the server status of a modern Java server
-// See https://wiki.vg/Server_List_Ping
+// See https://minecraft.wiki/w/Java_Edition_protocol/Server_List_Ping
 struct server_status get_java_server_status(char *server, char *port)
 {
 	int sock = tcp_connect(server, port);

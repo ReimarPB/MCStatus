@@ -1,4 +1,4 @@
-#ifndef WIN32
+#ifndef _WIN32
 #	include <stddef.h>
 #	include <sys/time.h>
 #endif
@@ -7,7 +7,7 @@
 
 ms_t get_ms()
 {
-#ifdef WIN32
+#ifdef _WIN32
 	return GetTickCount();
 #else
 	struct timeval time;

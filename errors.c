@@ -89,4 +89,3 @@ void assert_int(size_t actual, size_t expected, char* error)
 	end_error();
 	exit(EXIT_FAILURE);
 }
-

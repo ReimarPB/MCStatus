@@ -28,4 +28,3 @@ uninstall:
 
 clean:
 	rm -r build
-
