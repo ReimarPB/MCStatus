@@ -9,7 +9,7 @@ A command-line tool for viewing the current status of a Minecraft server, compat
 ### Makefile (unix only)
 
 ```sh
-sudo apt install libcjson-dev # or equivalent for your distro
+sudo apt install libcjson-dev libb64-dev # or equivalent for your distro
 make
 sudo make install
 ```

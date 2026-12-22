@@ -9,7 +9,7 @@ OBJS=                             \
 	build/utils/ms.o              \
 	build/utils/text_converter.o
 
-LIBS=-lcjson -lcjson_utils
+LIBS=-lcjson -lcjson_utils -lb64
 
 prefix ?= /usr/local
 bindir ?= $(prefix)/bin

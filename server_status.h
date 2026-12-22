@@ -10,6 +10,7 @@ struct server_status {
 	int max_players;
 	// TODO player sample
 	char* motd;
+	int favicon_length;
 	char* favicon;
 	// TODO mod list
 	ms_t ping;

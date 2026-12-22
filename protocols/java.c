@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include <string.h>
 #include <cjson/cJSON.h>
+#include <b64/cdecode.h>
 
 #ifdef _WIN32
 #	include <winsock2.h>
@@ -80,7 +81,7 @@ struct server_status get_java_server_status(char *server, char *port)
 	// Some modded servers send multiple JSON strings in the same packet. Here we parse only the first one
 	int string_length = read_varint(sock, &packet_length);
 
-	uint8_t *data = malloc(packet_length);
+	char *data = malloc(packet_length);
 	recv(sock, data, packet_length, MSG_WAITALL);
 	data[string_length] = '\0';
 
@@ -95,7 +96,6 @@ struct server_status get_java_server_status(char *server, char *port)
 
 	cJSON *version = cJSON_GetObjectItemCaseSensitive(json, "version");
 	if (cJSON_IsObject(version)) {
-
 		cJSON *version_name = cJSON_GetObjectItemCaseSensitive(version, "name");
 		if (cJSON_IsString(version_name))
 			status.version_name = chat_string_to_ansi_string(version_name->valuestring);
@@ -103,11 +103,10 @@ struct server_status get_java_server_status(char *server, char *port)
 		cJSON *protocol_version = cJSON_GetObjectItemCaseSensitive(version, "protocol");
 		if (cJSON_IsNumber(protocol_version))
 			status.protocol_version = protocol_version->valueint;
-
 	}
+
 	cJSON *players = cJSON_GetObjectItemCaseSensitive(json, "players");
 	if (cJSON_IsObject(players)) {
-
 		cJSON *online_players = cJSON_GetObjectItemCaseSensitive(players, "online");
 		if (cJSON_IsNumber(online_players))
 			status.online_players = online_players->valueint;
@@ -118,11 +117,24 @@ struct server_status get_java_server_status(char *server, char *port)
 		
 		// TODO sample players
 	}
-	cJSON* description = cJSON_GetObjectItemCaseSensitive(json, "description");
+
+	cJSON *description = cJSON_GetObjectItemCaseSensitive(json, "description");
 	if (cJSON_IsObject(description)) {
 		status.motd = chat_object_to_ansi_string(description);
 	} else if (cJSON_IsString(description)) {
 		status.motd = chat_string_to_ansi_string(description->valuestring);
+	}
+
+	cJSON *favicon = cJSON_GetObjectItemCaseSensitive(json, "favicon");
+	if (cJSON_IsString(favicon)) {
+		char *encoded_favicon = favicon->valuestring + strlen("data:image/png;base64,");
+		char *decoded_favicon = malloc(strlen(favicon->valuestring));
+
+		base64_decodestate state;
+		base64_init_decodestate(&state);
+
+		status.favicon_length = base64_decode_block(encoded_favicon, strlen(encoded_favicon), decoded_favicon, &state);
+		status.favicon = decoded_favicon;
 	}
 
 	cJSON_Delete(json);

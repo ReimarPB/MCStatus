@@ -36,11 +36,12 @@ void print_usage(char* argv[])
 		"    host  The hostname or IP address of the server\n"
         "          May include an optional port number\n\n"
 		"Options:\n"
-		"    -h, --help      Shows this help page\n"
-		"    -j, --json      Prints raw data as JSON\n"
-		"    -e, --edition   Sets the Minecraft edition whose protocol it will use. Must be one of:\n"
-		"                       java (default)  Minecraft Java Edition 1.7+\n"
-		"                       legacy-java     Minecraft Java Edition 1.6-\n",
+		"    -h, --help               Shows this help page\n"
+		"    -j, --json               Prints raw data as JSON\n"
+		"    -i, --icon <path>        Save server icon as .png file to path\n"
+		"    -e, --edition <edition>  Sets the Minecraft edition whose protocol it will use. Must be one of:\n"
+		"                                 java (default)  Minecraft Java Edition 1.7+\n"
+		"                                 legacy-java     Minecraft Java Edition 1.6-\n",
 		argv[0]
 	);
 }
@@ -61,22 +62,27 @@ int main(int argc, char* argv[])
 	error_colors = true;
 	json = false;
 	char *edition = "java";
+	char *icon_save_path = NULL;
 
 	struct option options[] = {
 		{ "edition", required_argument, NULL, 'e' },
 		{ "json",    no_argument,       NULL, 'j' },
+		{ "icon",    required_argument, NULL, 'i' },
 		{ "help",    no_argument,       NULL, 'h' },
 		{ NULL,      0,                 NULL,  0  },
 	};
 
 	char opt;
-	while ((opt = getopt_long(argc, argv, "e:jh", options, NULL)) != -1) {
+	while ((opt = getopt_long(argc, argv, "e:ji:h", options, NULL)) != -1) {
 		switch (opt) {
 			case 'e':
 				edition = optarg;
 				break;
 			case 'j':
 				json = true;
+				break;
+			case 'i':
+				icon_save_path = optarg;
 				break;
 			case 'h':
 				print_usage(argv);
@@ -105,6 +111,18 @@ int main(int argc, char* argv[])
 		status = get_legacy_java_server_status(server, port);
 	else
 		error("Invalid edition name");
+
+	// Save icon
+	if (icon_save_path) {
+		FILE *file = fopen(icon_save_path, "w");
+		if (!file)
+			system_error("Failed to save icon: Could not open file for writing");
+
+		if (!fwrite(status.favicon, status.favicon_length, 1, file))
+			system_error("Failed to save icon: Could not write to file");
+
+		fclose(file);
+	}
 
 	// Print status
 	if (json) {
