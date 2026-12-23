@@ -90,7 +90,7 @@ struct server_status get_java_server_status(char *server, char *port)
 	if (cJSON_IsInvalid(json))
 		error("Received invalid JSON from server");
 
-	struct server_status status;
+	struct server_status status = {0};
 
 	status.json = data;
 

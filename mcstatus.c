@@ -114,6 +114,9 @@ int main(int argc, char* argv[])
 
 	// Save icon
 	if (icon_save_path) {
+		if (!status.favicon_length)
+			error("Server did not provide a favicon");
+
 		FILE *file = fopen(icon_save_path, "w");
 		if (!file)
 			system_error("Failed to save icon: Could not open file for writing");

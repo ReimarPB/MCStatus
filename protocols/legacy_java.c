@@ -39,8 +39,7 @@ struct server_status get_legacy_java_server_status(char *server, char *port)
 	recv(sock, data, string_length, MSG_WAITALL);
 
 	char *string = utf16be_to_utf8(data, string_length);
-	struct server_status status;
-	memset(&status, 0, sizeof(status));
+	struct server_status status = {0};
 	status.json = malloc(string_length + 32);
 
 	if (strncmp(string, "§1\0", 4) == 0) {
