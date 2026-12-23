@@ -7,15 +7,15 @@ include(FetchContent)
 add_definitions(-g)
 
 set(SOURCES
-	mcstatus.c
-	errors.c
-	server_status.c
-	protocols/java.c
-	protocols/legacy_java.c
-	utils/tcp.c
-	utils/chat_parser.c
-	utils/ms.c
-	utils/text_converter.c
+        src/mcstatus.c
+        src/errors.c
+        src/server_status.c
+        src/protocols/java.c
+        src/protocols/legacy_java.c
+        src/utils/tcp.c
+        src/utils/chat_parser.c
+        src/utils/ms.c
+        src/utils/text_converter.c
 )
 
 add_executable(mcstatus ${SOURCES})

@@ -14,7 +14,7 @@ LIBS=-lcjson -lcjson_utils -lb64
 prefix ?= /usr/local
 bindir ?= $(prefix)/bin
 
-build/%.o: %.c $(wildcard *.h)
+build/%.o: src/%.c $(wildcard src/*.h)
 	mkdir -p `dirname $@`
 	$(CC) -c -o $@ $< $(LIBS)
 
