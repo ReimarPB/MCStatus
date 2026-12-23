@@ -134,23 +134,31 @@ char *chat_object_to_ansi_string(cJSON *chat_object)
 
 	free(ansi_format);
 
-	// Merge object and call recursively
+	// Recursively add "extra" components
 	cJSON *siblings = cJSON_GetObjectItemCaseSensitive(chat_object, "extra"), *sibling = NULL;
 	cJSON_ArrayForEach(sibling, siblings) {
-		// Create new object which merges the properties of the current and sibling object
-		cJSON *merged_sibling = cJSON_Duplicate(chat_object, false);
-		cJSONUtils_MergePatchCaseSensitive(merged_sibling, sibling);
+		if (cJSON_IsString(sibling)) {
+			// Append string to result
+			char *sibling_text = cJSON_GetStringValue(sibling);
 
-		// Recursively call this function to get sibling result
-		char *sibling_text = chat_object_to_ansi_string(merged_sibling);
-		//char *sibling_text = cJSON_GetObjectItemCaseSensitive(merged_sibling, "text")->valuestring;
-		result = realloc(result, strlen(result) + strlen(sibling_text) + 1);
-		strcat(result, sibling_text);
+			result = realloc(result, strlen(result) + strlen(sibling_text) + 1);
+			strcat(result, sibling_text);
+		} else if (cJSON_IsObject(sibling)) {
+			// Create new object which merges the properties of the current and sibling object
+			cJSON *merged_sibling = cJSON_Duplicate(chat_object, false);
+			cJSONUtils_MergePatchCaseSensitive(merged_sibling, sibling);
 
-		// Clean up
-		cJSON_Delete(merged_sibling);
-		free(sibling_text);
+			// Recursively call this function to get sibling result
+			char *sibling_text = chat_object_to_ansi_string(merged_sibling);
+
+			result = realloc(result, strlen(result) + strlen(sibling_text) + 1);
+			strcat(result, sibling_text);
+
+			// Clean up
+			cJSON_Delete(merged_sibling);
+			free(sibling_text);
+		}
 	}
-	
+
 	return result;
 }
