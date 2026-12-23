@@ -124,9 +124,10 @@ char *chat_object_to_ansi_string(cJSON *chat_object)
 	char *result;
 	if (has_formatting) {
 		ansi_format[strlen(ansi_format) - 1] = 'm';
-		result = malloc(strlen(ansi_format) + strlen(text) + 1);
+		result = malloc(strlen(ansi_format) + strlen(text) + 5);
 		strcpy(result, ansi_format);
 		strcat(result, text);
+		strcat(result, "\x1b[0m");
 		free(text);
 	} else {
 		result = text;
