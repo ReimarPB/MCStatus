@@ -15,11 +15,10 @@
 char *utf16be_to_utf8(char *text, size_t length)
 {
 #ifdef _WIN32
-
 	error("This feature is not implemented on Windows yet");
 
+	return "";
 #else
-
 	iconv_t cd = iconv_open("UTF-8", "UTF-16BE");
 	if (cd == (iconv_t)-1) system_error("Failed to convert unicode text");
 
@@ -36,6 +35,5 @@ char *utf16be_to_utf8(char *text, size_t length)
 	iconv_close(cd);
 
 	return strdup(result);
-
 #endif
 }

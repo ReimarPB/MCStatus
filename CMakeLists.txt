@@ -37,6 +37,9 @@ ENDIF()
 
 # cJSON
 
+set(ENABLE_CJSON_UTILS ON CACHE BOOL "" FORCE)
+set(ENABLE_CJSON_TESTS OFF CACHE BOOL "" FORCE)
+
 FetchContent_Declare(
 	cJSON
 	GIT_REPOSITORY https://github.com/DaveGamble/cJSON.git
@@ -48,6 +51,11 @@ FetchContent_MakeAvailable(cJSON)
 
 target_link_libraries(mcstatus PRIVATE cjson)
 target_link_libraries(mcstatus PRIVATE cjson_utils)
+
+file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/include/cjson")
+configure_file("${cJSON_SOURCE_DIR}/cJSON.h"       "${CMAKE_CURRENT_BINARY_DIR}/include/cjson/" COPYONLY)
+configure_file("${cJSON_SOURCE_DIR}/cJSON_Utils.h" "${CMAKE_CURRENT_BINARY_DIR}/include/cjson/" COPYONLY)
+target_include_directories(cjson INTERFACE $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/include>)
 
 # b64
 

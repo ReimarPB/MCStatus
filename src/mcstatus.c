@@ -3,15 +3,14 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include <string.h>
+#include <getopt.h>
 
 #ifdef _WIN32
 #	pragma comment(lib, "Ws2_32.lib")
 #	include <winsock2.h>
 #	include <windows.h>
-#	include "lib/wingetopt/src/getopt.h"
 #else
 #	include <unistd.h>
-#	include <getopt.h>
 #endif
 
 #include "errors.h"
